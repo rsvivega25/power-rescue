@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G0988: Power Rescue — 20 Phases</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar">
+      <div class="hud-brand">
+        <span class="badge">G0988</span>
+        <h1>POWER RESCUE</h1>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-box">
+          <span class="stat-label">PHASE</span>
+          <span class="stat-value" id="hud-phase">01 / 20</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">SCORE</span>
+          <span class="stat-value" id="hud-score">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">TIMER</span>
+          <span class="stat-value" id="hud-timer">45.0s</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">INTEGRITY</span>
+          <span class="stat-value" id="hud-lives">⚡⚡⚡</span>
+        </div>
+        <div class="stat-box charge-box" id="hud-charge-box">
+          <span class="stat-label">CAPACITOR</span>
+          <span class="stat-value" id="hud-charge">EMPTY</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-phases" class="btn btn-secondary" title="Select Phase">Phases</button>
+        <button id="btn-sound" class="btn btn-secondary" title="Toggle Sound">🔊</button>
+        <button id="btn-restart" class="btn btn-primary" title="Restart Phase (R)">Restart</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="game-canvas" width="900" height="560"></canvas>
+
+      <!-- Start / Phase Intro Overlay -->
+      <div id="overlay" class="overlay hidden">
+        <div class="modal">
+          <div class="modal-tag" id="modal-tag">EMERGENCY G0988</div>
+          <h2 id="modal-title">POWER RESCUE</h2>
+          <p id="modal-desc">
+            Methodically restore electricity to critical facilities. Collect a power charge from a Generator, then deliver it to each offline Facility before the timer expires!
+          </p>
+          <div class="controls-hint">
+            <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> Move</span>
+            <span><kbd>R</kbd> Restart Phase</span>
+          </div>
+          <div class="modal-actions">
+            <button id="modal-primary-btn" class="btn btn-primary btn-lg">Start Phase 1</button>
+            <button id="modal-secondary-btn" class="btn btn-secondary btn-lg hidden">Phase Select</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase Select Modal -->
+      <div id="phase-modal" class="overlay hidden">
+        <div class="modal modal-wide">
+          <div class="modal-header-row">
+            <h2>SELECT PHASE (1–20)</h2>
+            <button id="btn-close-phases" class="btn btn-secondary">Close</button>
+          </div>
+          <div id="phase-grid" class="phase-grid"></div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="status-strip">
+      <span id="phase-subtitle">Phase 1: Substation Awakening — Charge at the Generator, then power the Hospital.</span>
+      <span class="controls-mini">Move: WASD / Arrows | Restart: R</span>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
